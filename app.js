@@ -1,4 +1,3 @@
-import { createHeroConfig } from './hero/config.js';
 import { addFrameTask, wakeFrameLoop } from './frameLoop.js';
 import { bindAbstracts } from './abstracts.js';
 import { bindGallery } from './gallery.js';
@@ -9,16 +8,19 @@ const heroShell = document.querySelector('.hero-shell');
 const heroSticky = document.querySelector('.hero-sticky');
 const siteNav = document.querySelector('.site-nav');
 const themeToggle = document.querySelector('[data-theme-toggle]');
+const versionToggle = document.querySelector('[data-version-toggle]');
+const versionToggleLabel = versionToggle.querySelector('.version-toggle-label');
 const colorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
 const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 const THEME_STORAGE_KEY = 'theme';
+const VERSION_STORAGE_KEY = 'version';
+// Set by the inline script in index.html before first paint: 'concise' (default) or 'fancy'.
+const version = root.getAttribute('data-version');
 
 // Easing rates (per second) of the hero scroll progress.
 const SCROLL_EASE_RATE = 5.0;
 const SCROLL_EASE_RATE_REDUCED = 9.05;
 const SCROLL_SETTLE_EPSILON = 1e-4;
-
-const heroConfig = createHeroConfig();
 
 const state = {
   theme: root.getAttribute('data-theme'),
@@ -164,6 +166,22 @@ function bindThemeToggle() {
   });
 }
 
+// Switching reloads the page so the concise version never loads the hero and click effects.
+function bindVersionToggle() {
+  const nextVersion = version === 'fancy' ? 'concise' : 'fancy';
+  const label = nextVersion === 'fancy' ? 'Fancy version' : 'Concise version';
+  versionToggleLabel.textContent = label;
+  versionToggle.setAttribute('aria-label', `Switch to ${label.toLowerCase()}`);
+  versionToggle.setAttribute('title', `Switch to ${label.toLowerCase()}`);
+
+  versionToggle.addEventListener('click', () => {
+    localStorage.setItem(VERSION_STORAGE_KEY, nextVersion);
+    // The two layouts differ in height, so the reloaded page starts from the top instead of a restored offset.
+    window.history.scrollRestoration = 'manual';
+    window.location.reload();
+  });
+}
+
 function bindAnchorNavigation() {
   siteNav.addEventListener('click', (event) => {
     if (
@@ -215,10 +233,13 @@ function bindScrollProgress() {
 }
 
 async function loadEffects() {
-  const { startEffects } = await import('./effects.js');
+  const [{ createHeroConfig }, { startEffects }] = await Promise.all([
+    import('./hero/config.js'),
+    import('./effects.js'),
+  ]);
   effects = await startEffects({
     canvas,
-    config: heroConfig,
+    config: createHeroConfig(),
     getScroll: () => state.scroll,
   });
   effects.setTheme(state.theme);
@@ -227,12 +248,16 @@ async function loadEffects() {
 
 function init() {
   bindThemeToggle();
+  bindVersionToggle();
   bindNavMetrics();
   bindAnchorNavigation();
-  bindReveals();
-  bindScrollProgress();
   bindAbstracts();
   bindGallery();
+
+  if (version === 'concise') return;
+
+  bindReveals();
+  bindScrollProgress();
 
   reducedMotionMedia.addEventListener('change', (event) => {
     applyReducedMotion(event.matches);

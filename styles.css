@@ -344,9 +344,54 @@ strong {
   transform: translateY(-1px);
 }
 
-.theme-toggle {
+.nav-actions {
   grid-column: 3;
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.version-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--control-bg);
+  color: var(--secondary-copy);
+  font: inherit;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.version-toggle:hover {
+  background: var(--control-hover-bg);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.version-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  flex: none;
+}
+
+.version-icon {
+  display: none;
+}
+
+:root[data-version="concise"] .version-icon-fancy,
+:root[data-version="fancy"] .version-icon-concise {
+  display: block;
+}
+
+.theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -634,8 +679,9 @@ strong {
   position: relative;
   z-index: 4;
   width: min(calc(100% - 24px), var(--max-width));
+  --content-shell-padding: 22px;
   margin: calc(-1 * var(--hero-cover)) auto 0;
-  padding: 22px;
+  padding: var(--content-shell-padding);
   border: 0;
   border-radius: 16px;
   background: var(--content-bg);
@@ -643,6 +689,17 @@ strong {
   /* The curtain rises translucent over the particles and turns opaque within the first third of the cover. */
   opacity: calc(0.35 + 0.65 * min(var(--hero-progress) * 3, 1));
   transform: translateY(calc((1 - min(var(--hero-progress) * 3, 1)) * 32px));
+}
+
+/* Concise version: no hero, the first section starts where the navigation links scroll it to. */
+:root[data-version="concise"] .hero-shell {
+  display: none;
+}
+
+:root[data-version="concise"] .content-shell {
+  margin-top: calc(var(--anchor-offset) - var(--content-shell-padding));
+  opacity: 1;
+  transform: none;
 }
 
 .section {
@@ -1337,6 +1394,23 @@ strong {
     font-size: 0.9rem;
   }
 
+  .nav-actions {
+    display: contents;
+  }
+
+  .version-toggle {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+
+  .version-toggle-label {
+    display: none;
+  }
+
   .theme-toggle {
     grid-column: 3;
     grid-row: 1;
@@ -1363,7 +1437,7 @@ strong {
 
   .content-shell {
     width: calc(100% - 16px);
-    padding: 12px;
+    --content-shell-padding: 12px;
     border-radius: 14px;
   }
 
@@ -1404,7 +1478,7 @@ strong {
 
   .content-shell {
     width: calc(100% - 12px);
-    padding: 6px;
+    --content-shell-padding: 6px;
     border-radius: 16px;
   }
 

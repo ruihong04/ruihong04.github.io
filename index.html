@@ -16,7 +16,11 @@
         const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme;
         document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('js-reveal');
+        const version = localStorage.getItem('version') === 'fancy' ? 'fancy' : 'concise';
+        document.documentElement.setAttribute('data-version', version);
+        if (version === 'fancy') {
+          document.documentElement.classList.add('js-reveal');
+        }
       })();
     </script>
     <link rel="stylesheet" href="./styles.css" />
@@ -63,23 +67,38 @@
         <a href="#experience">Experience</a>
         <a href="#awards">Awards</a>
       </nav>
-      <button
-        class="theme-toggle"
-        type="button"
-        data-theme-toggle
-        aria-label="Switch theme"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path
-            class="theme-icon theme-icon-sun"
-            d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0 4a1 1 0 0 1-1-1v-1.2a1 1 0 1 1 2 0V21a1 1 0 0 1-1 1Zm0-17.8a1 1 0 0 1-1-1V2a1 1 0 1 1 2 0v1.2a1 1 0 0 1-1 1ZM4.22 19.78a1 1 0 0 1 0-1.41l.85-.85a1 1 0 1 1 1.41 1.41l-.85.85a1 1 0 0 1-1.41 0Zm13.3-13.3a1 1 0 0 1 0-1.41l.85-.85a1 1 0 1 1 1.41 1.41l-.85.85a1 1 0 0 1-1.41 0ZM2 13a1 1 0 1 1 0-2h1.2a1 1 0 1 1 0 2H2Zm18.8 0a1 1 0 1 1 0-2H22a1 1 0 1 1 0 2h-1.2ZM5.07 6.48l-.85-.85a1 1 0 1 1 1.41-1.41l.85.85a1 1 0 0 1-1.41 1.41Zm13.3 13.3-.85-.85a1 1 0 0 1 1.41-1.41l.85.85a1 1 0 0 1-1.41 1.41Z"
-          />
-          <path
-            class="theme-icon theme-icon-moon"
-            d="M21 14.8A8.8 8.8 0 0 1 9.2 3a.85.85 0 0 0-1.04-1.04A10.5 10.5 0 1 0 22.04 15.84.85.85 0 0 0 21 14.8Zm-8.5 5.2a8.5 8.5 0 0 1-6.24-14.27A10.5 10.5 0 0 0 18.27 17.74 8.47 8.47 0 0 1 12.5 20Z"
-          />
-        </svg>
-      </button>
+      <div class="nav-actions">
+        <button class="version-toggle" type="button" data-version-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              class="version-icon version-icon-fancy"
+              d="M10 2.5l1.75 5.25L17 9.5l-5.25 1.75L10 16.5l-1.75-5.25L3 9.5l5.25-1.75L10 2.5Zm8.5 10l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z"
+            />
+            <path
+              class="version-icon version-icon-concise"
+              d="M4 5.25h16v1.9H4v-1.9Zm0 5.8h16v1.9H4v-1.9Zm0 5.8h10.5v1.9H4v-1.9Z"
+            />
+          </svg>
+          <span class="version-toggle-label"></span>
+        </button>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch theme"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              class="theme-icon theme-icon-sun"
+              d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0 4a1 1 0 0 1-1-1v-1.2a1 1 0 1 1 2 0V21a1 1 0 0 1-1 1Zm0-17.8a1 1 0 0 1-1-1V2a1 1 0 1 1 2 0v1.2a1 1 0 0 1-1 1ZM4.22 19.78a1 1 0 0 1 0-1.41l.85-.85a1 1 0 1 1 1.41 1.41l-.85.85a1 1 0 0 1-1.41 0Zm13.3-13.3a1 1 0 0 1 0-1.41l.85-.85a1 1 0 1 1 1.41 1.41l-.85.85a1 1 0 0 1-1.41 0ZM2 13a1 1 0 1 1 0-2h1.2a1 1 0 1 1 0 2H2Zm18.8 0a1 1 0 1 1 0-2H22a1 1 0 1 1 0 2h-1.2ZM5.07 6.48l-.85-.85a1 1 0 1 1 1.41-1.41l.85.85a1 1 0 0 1-1.41 1.41Zm13.3 13.3-.85-.85a1 1 0 0 1 1.41-1.41l.85.85a1 1 0 0 1-1.41 1.41Z"
+            />
+            <path
+              class="theme-icon theme-icon-moon"
+              d="M21 14.8A8.8 8.8 0 0 1 9.2 3a.85.85 0 0 0-1.04-1.04A10.5 10.5 0 1 0 22.04 15.84.85.85 0 0 0 21 14.8Zm-8.5 5.2a8.5 8.5 0 0 1-6.24-14.27A10.5 10.5 0 0 0 18.27 17.74 8.47 8.47 0 0 1 12.5 20Z"
+            />
+          </svg>
+        </button>
+      </div>
     </header>
 
     <section class="hero-shell" id="top">
@@ -104,8 +123,9 @@
             <div class="hero-meta" aria-label="Introduction">
               <p class="hero-meta-badge">AI Undergrad '27</p>
               <ul class="hero-tags hero-tags-compact" aria-label="Research interests">
-                <li>Physical reasoning</li>
-                <li>World models</li>
+                <li>Intuitive physics</li>
+                <li>Inverse graphics</li>
+                <li>Visual representation learning</li>
               </ul>
             </div>
           </div>
@@ -145,7 +165,8 @@
               Peking University.
             </p>
             <p>
-              My current research interest lies in physical reasoning and world models, with the goal of equipping AI
+              My current research interests lie in intuitive physics, inverse graphics, and visual representation
+              learning, with the goal of equipping AI
               agents with human-like physical commonsense to better interact with our physical world.
               Feel free to reach out if you have any comments, questions about me, my research, or anything else! 🥺
             </p>
@@ -188,6 +209,16 @@
         </div>
 
         <div class="news-list">
+          <article class="news-item">
+            <p>
+              <span class="news-date">[2026/09]</span>
+              Joined Joy Future Academy as a research intern, advised by
+              <a href="https://oceanpang.github.io/" target="_blank" rel="noreferrer">Dr. Jiangmiao Pang</a>
+              and
+              <a href="https://hanqingwangai.github.io/" target="_blank" rel="noreferrer">Dr. Hanqing Wang</a>.
+            </p>
+          </article>
+
           <article class="news-item">
             <p><span class="news-date">[2026/05]</span> One paper is accepted by <strong class="prestige-venue">Science.</strong></p>
           </article>
@@ -270,6 +301,76 @@
               <div class="paper-abstract" data-abstract>
                 <p class="paper-abstract-copy">
                   We introduce 4DCodeBench, a benchmark for 4D inverse graphics through code generation, in which agents reconstruct dynamic scenes from video as executable graphics programs. To accomplish this, agents must translate visual observations into compact representations of scene structure and dynamics, by implementing abstractions such as physical simulations to reproduce complex behavior. To evaluate this capability, we curate a set of real-world videos and construct synthetic scenes spanning diverse physical phenomena, including deformation, fluid flow, and fracture. We perform extensive benchmarking of frontier models, finding that strong static reconstruction capabilities do not yet translate into reliable reconstruction of complex dynamics. 4DCodeBench provides a testbed for tracking progress toward agents that can interpret the dynamics of the world through code.
+                </p>
+                <button class="abstract-toggle" type="button" aria-expanded="false">
+                  Show more
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="paper-card paper-card-highlight">
+            <div class="paper-media">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="./assets/research/arxiv26_physhow.jpg"
+                width="2400"
+                height="1477"
+                alt="PhysHow teaser"
+              />
+            </div>
+            <div class="paper-body">
+              <h3 class="paper-title">
+                <a href="https://physhow.github.io/" target="_blank" rel="noreferrer">
+                  PhysHow: Grounding Procedural Knowledge into Physical Experience
+                </a>
+              </h3>
+              <p class="paper-authors">
+                <a href="https://beckschen.github.io/" target="_blank" rel="noreferrer">Jieneng Chen</a><sup>*</sup>,
+                <a href="https://ruihong04.github.io/" target="_blank" rel="noreferrer"><strong>Ruihong Shen</strong></a><sup>*</sup>,
+                Chengxin Qian<sup>*</sup>,
+                Evans Han,
+                <a href="https://hwzhou2020.github.io/" target="_blank" rel="noreferrer">Haowen Zhou</a>,
+                <a href="https://seannwu.github.io/" target="_blank" rel="noreferrer">Sean Wu</a>,
+                <a href="https://cocosci.mit.edu/josh-tenenbaum/" target="_blank" rel="noreferrer">Joshua B. Tenenbaum</a>,
+                <a href="https://zhanpenghe.github.io/" target="_blank" rel="noreferrer">Zhanpeng He</a>,
+                <a href="https://www.james-zou.com/" target="_blank" rel="noreferrer">James Zou</a>,
+                <a href="https://jiajunwu.com/" target="_blank" rel="noreferrer">Jiajun Wu</a>
+              </p>
+              <p class="paper-links">
+                <a href="https://arxiv.org/pdf/2612.17324" target="_blank" rel="noreferrer">PDF</a>
+                <span>/</span>
+                <a href="https://physhow.github.io/" target="_blank" rel="noreferrer">Project Page</a>
+                <span>/</span>
+                <a href="https://github.com/PhysHow/PhysHow" target="_blank" rel="noreferrer">Github</a>
+                <span>/</span>
+                <a href="https://huggingface.co/datasets/PhysHow/PhysHow-Studio" target="_blank" rel="noreferrer">Dataset</a>
+              </p>
+              <p class="paper-venue">
+                <em><b>arXiv 2026</b></em>
+              </p>
+              <div class="paper-abstract" data-abstract>
+                <p class="paper-abstract-copy">
+                  Coding agents improve quickly because every software task can be checked by running its tests.
+                  Physical procedures, however, have no such check.
+                  Over 200,000 online guides tell a person to “rinse the test tube,” but not that water enters only
+                  beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying.
+                  We present PhysHow, which grounds written procedures into simulation environments where such details
+                  become physical experience.
+                  From a guide, a coding agent writes the scene, subgoals with safety constraints, and physical interaction
+                  rules, and revises them from simulation diagnostics until the environment passes a physical fail-to-pass check.
+                  The goal must stay unmet when the robot stays still, and a closed-loop expert must reach it in every sampled
+                  scene, so environments are verified without human inspection.
+                  PhysHow achieves over 90% physical validity and produces PhysHow-Studio, a collection of 500 environments.
+                  Frontier agentic policies achieve at most 28.9% success on the evaluation set, revealing their limited
+                  ability to handle the diverse physical tasks.
+                  Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%,
+                  while expert demonstrations improve a π<sub>0.5</sub> policy from 0% to 14.5% without human teleoperation.
+                  Surprisingly, PhysHow-derived experience also improves real-world robot execution without live human
+                  guidance: on tube insertion, two agentic models each succeed in all five trials, compared with three of
+                  five for a human-guided baseline, while more than halving mean trial duration.
+                  PhysHow paves a way for robots to turn written procedures into physical experience at scale.
                 </p>
                 <button class="abstract-toggle" type="button" aria-expanded="false">
                   Show more
@@ -581,6 +682,20 @@
 
         <div class="experience-list">
           <article class="experience-card">
+            <img class="experience-logo" src="./assets/experience/jd-joy.png" alt="JD.com Joy logo" />
+            <div class="experience-body">
+              <h3 class="experience-title">
+                SEAL Lab, Joy Future Academy, JD.com, China
+              </h3>
+              <p class="experience-copy">
+                <strong>TGT Intern</strong>, advised by <a href="https://oceanpang.github.io/" target="_blank" rel="noreferrer">Dr. Jiangmiao Pang</a>
+                and <a href="https://hanqingwangai.github.io/" target="_blank" rel="noreferrer">Dr. Hanqing Wang</a>
+              </p>
+              <p class="experience-meta">2026.09 - Present</p>
+            </div>
+          </article>
+
+          <article class="experience-card">
             <img class="experience-logo" src="./assets/experience/jhu-shield.svg" alt="Johns Hopkins University shield" />
             <div class="experience-body">
               <h3 class="experience-title">
@@ -592,7 +707,7 @@
                 <strong>Visiting Student</strong>, advised by <a href="https://www.cs.jhu.edu/~ayuille/" target="_blank" rel="noreferrer">Prof. Alan Yuille</a>
                 and <a href="https://beckschen.github.io/" target="_blank" rel="noreferrer">Dr. Jieneng Chen</a>
               </p>
-              <p class="experience-meta">2026.06 - 2026.08</p>
+              <p class="experience-meta">2026.06 - 2026.09</p>
             </div>
           </article>
 
@@ -624,7 +739,7 @@
                 <a href="https://zhi-class.ai" target="_blank" rel="noreferrer">Zhi Class (智班)</a>
               </h3>
               <p class="experience-copy">
-                <em>Honors program initiated by <a href="https://baoquanchen.info/" target="_blank" rel="noreferrer">Prof. Baoquan Chen</a></em>
+                <em>Honors program in AI led by <a href="https://zhusongchun.net/" target="_blank" rel="noreferrer">Prof. Song-Chun Zhu</a></em>
               </p>
               <p class="experience-meta">2023.09 - Present</p>
             </div>
@@ -659,7 +774,12 @@
         <div class="award-list">
           <article class="award-row">
             <span class="award-year">2026</span>
-            <p>Huang Yicong Scholarship</p>
+            <p>Merit Student Pacesetter of Peking University</p>
+          </article>
+
+          <article class="award-row">
+            <span class="award-year">2026</span>
+            <p>Eka Tjipta Widjaja Scholarship for Research Excellence</p>
           </article>
 
           <article class="award-row">
@@ -725,7 +845,7 @@
 
     <footer class="site-footer">
       <p>
-        Last updated: October 2026. © 2026 Ruihong. Feel free to steal this template.
+        Last updated: November 2026. © 2026 Ruihong. Feel free to steal this template.
       </p>
     </footer>
 
